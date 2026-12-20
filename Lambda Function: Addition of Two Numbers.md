@@ -9,8 +9,22 @@ To write a Python program that defines a **lambda function** which takes two arg
 3. Call the function with the user inputs and print the result.
 
 ## 🧾 Program
-Add code here
+```py
+a = int(input())
+b = int(input())
+
+f = lambda a, b: a + b
+
+print(f(a, b))
+```
 
 ## Output
+Sample run:
+```
+10
+20
+30
+```
 
 ## Result
+Successfully wrote a Python program that uses a **lambda function** to add two numbers. For the inputs 10 and 20, the output is 30.
