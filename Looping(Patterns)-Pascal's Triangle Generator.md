@@ -1,59 +1,49 @@
-# 🔺 Looping (Patterns): Pascal's Triangle Generator in Python
-
-This project demonstrates a simple Python program to generate **Pascal's Triangle**, where the number of rows is provided by the user.
-
----
+## Loops in Python: Palindrome Number Checker
 
 ## 🎯 Aim
-
-To write a Python program that generates **Pascal's Triangle** using numbers. The number of rows is accepted from the user.
-
----
+To write a Python program that checks whether a given number is a **palindrome** using loops.
 
 ## 🧠 Algorithm
+1. Get input from the user and assign it to a variable `num`.
+2. Assign the value of `num` to a temporary variable `temp`.
+3. Initialize a variable `rev` to 0 (used to store the reversed number).
+4. Use a `while` loop to reverse the digits:
+   - While `temp > 0`:
+     - `rev = (10 * rev) + temp % 10`
+     - `temp = temp // 10`
+5. After the loop, compare `rev` with `num`:
+   - If equal, print that the number is a palindrome.
+   - Else, print that it is not a palindrome.
 
-1. Start the program.
-2. Input the number of rows from the user.
-3. Loop from 0 to the number of rows.
-4. For each row:
-   - Print appropriate spaces to shape the triangle.
-   - Compute values using the formula:
-     \[
-     C(n, k) = \frac{n!}{k!(n-k)!}
-     \]
-5. Print all rows of Pascal's Triangle.
-6. End the program.
-
----
-
-## 🧪 Program
-
+## 🧾 Program
 ```py
-from math import factorial
+num = int(input())
+temp = num
+rev = 0
 
-n = int(input())
+while temp > 0:
+    rev = (10 * rev) + temp % 10
+    temp = temp // 10
 
-for i in range(n):
-    # Print spaces to shape the triangle
-    print(" " * (n - i - 1), end="")
-    # Compute and print each value using C(i, j)
-    for j in range(i + 1):
-        print(factorial(i) // (factorial(j) * factorial(i - j)), end=" ")
-    print()
+if rev == num:
+    print("The number is a palindrome")
+else:
+    print("The number is not a palindrome")
 ```
 
-## Sample Output
-
-Input: `5`
-
+## Output
+Sample run 1:
 ```
-    1 
-   1 1 
-  1 2 1 
- 1 3 3 1 
-1 4 6 4 1 
+121
+The number is a palindrome
+```
+
+Sample run 2:
+```
+123
+The number is not a palindrome
 ```
 
 ## Result
+Successfully wrote a Python program that uses a `while` loop to reverse the digits of a number and checks whether it is a **palindrome**. The input 121 is a palindrome, while 123 is not.
 
-Successfully wrote a Python program that generates **Pascal's Triangle** for the number of rows entered by the user, computing each value with the formula C(n, k) = n! / (k!(n-k)!).
